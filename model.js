@@ -508,10 +508,10 @@ var outcomesList = [
                 0.081985674477  * g('VOICE')
               ) * 
                 (Math.log(_grpc) - 
-                  2.6023934309 - 
-                  0.555729113849 * g('CORRUPTION') +
-                  0.45918682053  * g('POLSTAB') - 
                   0.867300043806 * g('VOICE')
+                  (2.6023934309 + 
+                  0.45918682053  * g('POLSTAB') + 
+                  0.867300043806 * g('VOICE'))
                 )
               )
             );
@@ -529,12 +529,10 @@ var outcomesList = [
                     0.0518882434461 * g('GOVEFFECT')  + 
                     0.081985674477  * g('VOICE')
               );
-        const B = -(
-		    2.6023934309 - 
-                    0.555729113849 * g('CORRUPTION') +
-                    0.45918682053  * g('POLSTAB') - 
-                    0.867300043806 * g('VOICE')
-                   )
+        const B = 2.6023934309 + 
+                  0.555729113849 * g('CORRUPTION') -
+                  0.45918682053  * g('POLSTAB') + 
+                  0.867300043806 * g('VOICE');
         const result = Math.exp(Math.log(100.0 / _target - 1.0) / A + B);
         return result;
       },
@@ -1966,6 +1964,7 @@ function typeAndSetPopulation(d) {
   );
   e.U5MSURV = convertNumber(d['U5 survival %']);
   e.MMRSURV = convertNumber(d['Maternal survival rate %']);
+  e['Neonatal survival'] = convertNumber(d['Neonatal survival']);
 
   e['Population, total'] = convertNumber(d['Pop total']);
   e['Pop < 5'] = convertNumber(d['Pop<5']);
