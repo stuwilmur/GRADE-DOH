@@ -508,8 +508,8 @@ var outcomesList = [
                 0.081985674477  * g('VOICE')
               ) * 
                 (Math.log(_grpc) - 
-                  0.867300043806 * g('VOICE')
                   (2.6023934309 + 
+                  0.555729113849 * g('CORRUPTION') -
                   0.45918682053  * g('POLSTAB') + 
                   0.867300043806 * g('VOICE'))
                 )
