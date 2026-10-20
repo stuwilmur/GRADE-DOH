@@ -1471,6 +1471,22 @@ function computeAdditionalResults(_iso, _year, _outcome, improved, original) {
       value: (1 - improved / 100) * popBirths,
       keyvariable: false,
     });
+  } else if (_outcome == 'Neonatal survival') {
+    additional.push({
+      name: 'Neonatal deaths averted',
+      value: ((improved - original) / 100) * popBirths,
+      keyvariable: true,
+    });
+    additional.push({
+      name: 'Neonatal deaths',
+      value: (1 - original / 100) * popBirths,
+      keyvariable: false,
+    });
+    additional.push({
+      name: 'Neonatal deaths with additional revenue',
+      value: (1 - improved / 100) * popBirths,
+      keyvariable: false,
+    });
   } else if (_outcome == 'PRIMARYSCHOOL') {
     additional.push({
       name: 'Additional children in primary education',
@@ -1662,6 +1678,16 @@ function computeSpecialResults(
       livesSaved > 0 ? (popTotal * _additionalGrpc) / livesSaved : NaN;
     special_results.push({
       name: 'Cost per maternal life saved',
+      value: costPerLife,
+      dp: 0,
+    });
+  }
+  if (_outcome == 'Neonatal survival') {
+    let livesSaved = Math.round(((_improved - _original) / 100) * popBirths);
+    let costPerLife =
+      livesSaved > 0 ? (popTotal * _additionalGrpc) / livesSaved : NaN;
+    special_results.push({
+      name: 'Cost per neonatal life saved',
       value: costPerLife,
       dp: 0,
     });
