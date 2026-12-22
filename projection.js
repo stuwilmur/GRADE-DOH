@@ -38,15 +38,20 @@ function getProjectionData(
     population: null,
   };
 
-  if (_governance.model == 'EXOGENOUS') {
-    // This model uses smoothing, so we must always project for the
-    // entire wait period to get the final values for the effects
-    years_to_project = Math.max(years_to_project, years_to_wait);
+  // Lead-in: with _smooth set, effects build linearly from zero in the
+  // first year to their full value after fixed_years_to_wait years, for
+  // both governance models. Without it, the full effect applies from the
+  // first year (immediate).
+  if (!_smooth) {
+    years_to_wait = 0;
   }
+
+  // We must always project for the entire wait period to get the final
+  // values for the effects that the lead-in interpolates towards
+  years_to_project = Math.max(years_to_project, years_to_wait);
 
   if (_governance.model == 'ENDOGENOUS') {
     // Forecast governance over the projection period
-    years_to_wait = 0;
     var startRevenue = getRevenue(_country, _firstyear, _revenue);
     if (startRevenue === undefined) {
       if (ret.error === null) {
@@ -183,11 +188,7 @@ function getProjectionData(
     ret.data.push(datarow);
   }
 
-  if (
-    _smooth &&
-    _governance.model == 'EXOGENOUS' &&
-    years_successful > years_to_wait
-  ) {
+  if (_smooth && years_to_wait > 0 && years_successful > years_to_wait) {
     // Smooth all effects between the starting year (no effect)
     // and the start of effect using linear interpolation.
     years_to_smooth = Math.min(years_to_wait, _years_to_return + 1);

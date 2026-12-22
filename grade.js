@@ -805,9 +805,6 @@ function setupMenus(_countries, _outcomes) {
   d3.selectAll("input[name='governance model']").on('change', function () {
     governanceModel = this.value;
 
-    // Only show the "smooth" checkbox for the exogenous model
-    document.getElementById('smooth').style.display =
-      governanceModel == 'EXOGENOUS' ? 'block' : 'none';
 
     // Disable the governance slider if using the endogenous model
     document.getElementById('govSlider').disabled =
